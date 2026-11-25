@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { CoverArt, type CoverGame } from "@/components/covers/CoverArt";
 import GlareHover from "@/components/ui/GlareHover";
+import { categoryLabel } from "@/lib/categories";
 
 export interface ShowcaseGame extends CoverGame {
   url: string;
@@ -47,7 +48,7 @@ export function Showcase({ games }: { games: ShowcaseGame[] }) {
             <span className="cover-name">{game.name}</span>
             <span className="cover-desc">{game.description}</span>
             <span className="cover-meta">
-              {game.category}, about {game.minutes} min. Opens the official site.
+              {categoryLabel(game.category)}, about {game.minutes} min. Opens the official site.
             </span>
           </a>
         </li>

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Dela_Gothic_One, Onest } from "next/font/google";
+import { Onest } from "next/font/google";
+import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "./globals.css";
 
-const display = Dela_Gothic_One({ weight: "400", subsets: ["latin"], variable: "--font-dela" });
+// Self-hosted: the Google build adds 130 Japanese @font-face rules (about 100 KB of CSS) that we never use.
+const display = localFont({ src: "../fonts/DelaGothicOne-latin.woff2", weight: "400", variable: "--font-dela" });
 const body = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 export const metadata: Metadata = {
@@ -22,7 +24,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
+        <SmoothScroll />
       </body>
     </html>
   );

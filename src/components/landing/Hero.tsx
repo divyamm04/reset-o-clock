@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 import { CoverArt, type CoverGame } from "@/components/covers/CoverArt";
 import { VantaFog } from "@/components/motion/VantaFog";
@@ -96,9 +97,9 @@ export function Hero({ wall, lineup }: HeroProps) {
             Word games, map games, logic grids and more. Build the lineup you play each day and see what is left before
             the clock runs out.
           </p>
-          <a className="btn" href="#covers">
-            See the first six covers
-          </a>
+          <Link className="btn" href="/browse">
+            Browse the games
+          </Link>
         </div>
 
         <div className="hero-region" aria-hidden="true">

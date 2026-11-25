@@ -1,40 +1,19 @@
 "use client";
-import "lenis/dist/lenis.css";
-import { ReactLenis, type LenisRef } from "lenis/react";
-import { useEffect, useRef, type ReactNode } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-/** Lenis runs on GSAP's ticker so scroll position and ScrollTrigger share one frame. */
-function LenisRoot() {
-  const ref = useRef<LenisRef>(null);
+const LenisRoot = dynamic(() => import("./LenisRoot"), { ssr: false });
 
-  useEffect(() => {
-    const tick = (time: number) => ref.current?.lenis?.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    return () => {
-      gsap.ticker.remove(tick);
-      gsap.ticker.lagSmoothing(500, 33);
-    };
-  }, []);
-
-  return <ReactLenis root ref={ref} options={{ autoRaf: false, anchors: true, lerp: 0.12 }} />;
-}
-
-export function SmoothScroll({ children }: { children: ReactNode }) {
+/** Loads after the page is idle: scrolling works natively until then. */
+export function SmoothScroll() {
   const reduced = useReducedMotion();
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const sync = () => ScrollTrigger.update();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
+    const id = window.setTimeout(() => setReady(true), 1200);
+    return () => window.clearTimeout(id);
   }, []);
 
-  return (
-    <>
-      {!reduced && <LenisRoot />}
-      {children}
-    </>
-  );
+  return ready && !reduced ? <LenisRoot /> : null;
 }

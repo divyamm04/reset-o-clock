@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { CategoryArt } from "./CategoryArt";
 import { categoryStyle } from "@/lib/categories";
 
 export interface CoverGame {
@@ -146,32 +147,6 @@ function CrypticCover() {
   );
 }
 
-const motifs: ReactNode[] = [
-  <path key="a" d="M0 200 200 0v200z" />,
-  <g key="b" fill="none" stroke={INK} strokeWidth="16">
-    <circle cx="100" cy="100" r="60" />
-    <circle cx="100" cy="100" r="100" />
-  </g>,
-  <path key="c" d="M0 0h50v50H0zM100 0h50v50h-50zM50 50h50v50H50zM150 50h50v50h-50zM0 100h50v50H0zM100 100h50v50h-50zM50 150h50v50H50zM150 150h50v50h-50z" />,
-  <path key="d" d="M20 200V120h30v80zM65 200V70h30v130zM110 200V100h30v100zM155 200V40h30v160z" />,
-];
-
-/** Shared art for games that don't have a custom cover yet. */
-function TemplateCover({ game }: { game: CoverGame }) {
-  const seed = [...game.slug].reduce((n, ch) => n + ch.charCodeAt(0), 0) % motifs.length;
-  const initial = game.name.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase();
-  return (
-    <>
-      <g opacity=".14" fill={INK}>
-        {motifs[seed]}
-      </g>
-      <text x="100" y="136" textAnchor="middle" className="cv-type cv-pop" style={step(0)} fontSize="104" fill={INK}>
-        {initial}
-      </text>
-    </>
-  );
-}
-
 const custom: Record<string, (props: { id: string }) => ReactNode> = {
   wordle: WordCover,
   globle: GlobeCover,
@@ -186,7 +161,7 @@ export function CoverArt({ game, scope = "c" }: { game: CoverGame; scope?: strin
   const Art = custom[game.slug];
   return (
     <svg viewBox="0 0 200 200" className="cover-art" style={{ background: categoryStyle(game.category).bg }} aria-hidden="true">
-      {Art ? <Art id={`${scope}-${game.slug}`} /> : <TemplateCover game={game} />}
+      {Art ? <Art id={`${scope}-${game.slug}`} /> : <CategoryArt game={game} />}
     </svg>
   );
 }

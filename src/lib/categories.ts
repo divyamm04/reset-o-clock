@@ -22,5 +22,17 @@ const styles: Record<string, CategoryStyle> = {
   Food: { bg: "#ffa45c", ink: INK },
 };
 
+const labels: Record<string, string> = {
+  "Connections/Grouping": "Grouping",
+  "Math/Numbers": "Numbers",
+  "Crossword-style": "Crosswords",
+  "Trivia/Knowledge": "Trivia",
+  "Movies/TV": "Film and TV",
+  "Visual/Image": "Visual",
+  Other: "Everything else",
+};
+
+export const categoryLabel = (name: string) => labels[name] ?? name;
+
 export const categoryStyle = (name: string): CategoryStyle =>
   styles[name] ?? { bg: "#cfd8d6", ink: INK };
