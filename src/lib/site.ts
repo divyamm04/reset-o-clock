@@ -1,2 +1,3 @@
-/** Set NEXT_PUBLIC_SITE_URL in production so share images and the sitemap use the real domain. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Set NEXT_PUBLIC_SITE_URL in production once there is a custom domain. On Vercel the project URL is used until then. */
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000");

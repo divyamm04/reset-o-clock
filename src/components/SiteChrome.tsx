@@ -26,6 +26,12 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <nav aria-label="Footer">
+        <Link href="/browse" prefetch={false}>Browse</Link>
+        <Link href="/lineup" prefetch={false}>My lineup</Link>
+        <Link href="/stats" prefetch={false}>My stats</Link>
+        <Link href="/privacy" prefetch={false}>Privacy</Link>
+      </nav>
       <p>ResetOClock is an independent directory. Every game belongs to its makers, and every link goes to their site.</p>
     </footer>
   );

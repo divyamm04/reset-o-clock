@@ -1,17 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { categorySlug, fromCategorySlug } from "@/lib/categories";
 import { browseGames, categoryCounts, games } from "@/lib/games";
-import { parseState } from "@/lib/lineup";
+import { EMPTY, parseState } from "@/lib/lineup";
 import { similarGames, similarity } from "@/lib/similar";
 
 describe("stored lineup", () => {
   it("survives missing and corrupt data", () => {
-    for (const raw of [null, "", "{", "null", "[]", '"x"', "7"]) expect(parseState(raw)).toEqual({ lineup: [], plays: {} });
+    for (const raw of [null, "", "{", "null", "[]", '"x"', "7"]) expect(parseState(raw)).toEqual(EMPTY);
   });
   it("drops invalid entries and duplicates", () =>
     expect(parseState('{"lineup":["a","a",4,null,"b"],"plays":{"a":["2026-01-01","nope",3],"b":9}}')).toEqual({
+      ...EMPTY,
       lineup: ["a", "b"],
       plays: { a: ["2026-01-01"], b: [] },
+    }));
+});
+
+describe("stored results and ratings", () => {
+  it("keeps only valid entries", () =>
+    expect(
+      parseState(
+        '{"results":{"w":{"2026-01-01":{"label":"3/6","solved":true},"bad":{"label":"x","solved":true},"2026-01-02":{"label":4}}},"ratings":{"a":5,"b":9,"c":"3"},"log":{"2026-01-01":["w","w"],"x":["w"]},"complete":["2026-01-01","q"],"liked":["a",1]}',
+      ),
+    ).toEqual({
+      ...EMPTY,
+      results: { w: { "2026-01-01": { label: "3/6", solved: true } } },
+      ratings: { a: 5 },
+      log: { "2026-01-01": ["w"] },
+      complete: ["2026-01-01"],
+      liked: ["a"],
     }));
 });
 

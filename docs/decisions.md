@@ -23,3 +23,12 @@ Licences checked 2026-11-25: Lenis MIT; GSAP standard no-charge licence (per npm
 | React `ViewTransition` for card to game page | Native morph, no animation library | Motion `layoutId` |
 | Similar games: category overlap plus log-scaled time | Explainable, good enough until Phase 4 | Full vector model now |
 | Display font self-hosted, Latin only | Google's build added about 100 KB of CSS | `next/font/google` |
+
+## Phase 2A (no accounts)
+
+| What | Why | Alternatives |
+|---|---|---|
+| Streaks stored as dates, computed on read | A stored counter can drift; dates can always be recounted | Counter fields |
+| Only the parsed score is kept from a pasted result | Minimal data | Store the text |
+| Heatmap: one hue, separate light and dark steps, table view | Readable without colour vision or a mouse | Chart library |
+| Accounts after the first deploy | Google sign-in needs the production URL | Accounts first |

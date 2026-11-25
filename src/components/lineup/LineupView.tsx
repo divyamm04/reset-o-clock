@@ -1,12 +1,12 @@
 "use client";
 import { MotionConfig, Reorder, useDragControls } from "motion/react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CoverArt } from "@/components/covers/CoverArt";
 import { Countdown, DoneButton } from "@/components/game/GameActions";
 import type { BrowseGame } from "@/lib/browse";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { addToLineup, isDone, setLineup, toggleInLineup, useLineup, useNow, userTimezone } from "@/lib/lineup";
+import { addToLineup, isDone, markLineupComplete, setLineup, toggleInLineup, useLineup, useNow, userTimezone } from "@/lib/lineup";
 import { getPuzzleDay } from "@/lib/puzzleDay";
 import { prefersReducedMotion } from "@/lib/useReducedMotion";
 
@@ -37,6 +37,15 @@ export function LineupView({ games, starters }: { games: BrowseGame[]; starters:
       .to(bits, { y: "+=900", rotation: "+=300", opacity: 0, duration: () => gsap.utils.random(1.2, 2), ease: "power1.in" }, 0.6);
     gsap.fromTo(".score-num", { scale: 0.5 }, { scale: 1, duration: 0.9, ease: "elastic.out(1, 0.4)" });
   });
+
+  const finished =
+    state !== null &&
+    now !== null &&
+    games.some((g) => state.lineup.includes(g.slug)) &&
+    games.every((g) => !state.lineup.includes(g.slug) || isDone(state, g.slug, getPuzzleDay(g.reset, now, userTimezone()).puzzleDate));
+  useEffect(() => {
+    if (finished) markLineupComplete();
+  }, [finished]);
 
   if (!state || !now) return <p className="lineup-loading" role="status">Loading your lineup…</p>;
 
@@ -104,7 +113,12 @@ export function LineupView({ games, starters }: { games: BrowseGame[]; starters:
           ) : (
             <p className="lineup-clear">See you after the reset.</p>
           )}
-          <p className="lineup-note">Saved in this browser only.</p>
+          <p className="lineup-note">
+            Saved in this browser only.{" "}
+            <Link href="/stats" className="inline-link">
+              See my stats
+            </Link>
+          </p>
         </aside>
 
         <Reorder.Group axis="y" values={list.map((g) => g.slug)} onReorder={setLineup} className="lineup-list">

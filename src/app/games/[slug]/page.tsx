@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CoverArt } from "@/components/covers/CoverArt";
 import { CoverTransition } from "@/components/game/CoverTransition";
 import { Countdown, DoneButton } from "@/components/game/GameActions";
+import { GameLog } from "@/components/game/GameLog";
 import { LineupButton } from "@/components/game/LineupButton";
 import { Shelf } from "@/components/game/Shelf";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -87,6 +88,7 @@ export default async function GamePage({ params }: Props) {
             </dl>
           </div>
         </div>
+        <GameLog slug={g.slug} name={g.name} rule={g.reset} />
         <section className="quick similar" aria-labelledby="similar-title">
           <div className="quick-head">
             <h2 id="similar-title">If you like {g.name}</h2>
