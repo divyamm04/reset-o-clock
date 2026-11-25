@@ -45,9 +45,21 @@ export function Hero({ wall, lineup }: HeroProps) {
         // Explicit values: reading the CSS matrix back leaves a small residual tilt.
         gsap.set(".wall", { rotationX: 20, rotationY: 0, rotationZ: -9, skewX: 0, scale: 1.12 });
 
+        // Time-based, not scrubbed: a wheel notch can't leave cards stuck half turned.
+        const turnover = gsap.timeline({ paused: true }).to(
+          picked.map((t) => t.querySelector(".card")),
+          { rotationY: 180, duration: 0.6, stagger: 0.07, ease: "power3.inOut" },
+        );
+
         const tl = gsap.timeline({
           defaults: { ease: "power2.inOut" },
-          scrollTrigger: { trigger: el, start: "top top", end: "+=260%", pin: true, scrub: 0.6, invalidateOnRefresh: true },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+          },
         });
 
         tl.to(".wall", { rotationX: 0, rotationZ: 0, scale: 1, duration: 1.4 }, 0.2)
@@ -71,11 +83,25 @@ export function Hero({ wall, lineup }: HeroProps) {
           )
           .fromTo(".beat-2", { autoAlpha: 0, yPercent: 12 }, { autoAlpha: 1, yPercent: 0, duration: 0.6 }, 1)
           .fromTo(slots, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1)
-          .to(".beat-2", { autoAlpha: 0, yPercent: -12, duration: 0.5 }, 3)
-          .fromTo(".beat-3", { autoAlpha: 0, yPercent: 12 }, { autoAlpha: 1, yPercent: 0, duration: 0.6 }, 3.3)
-          .to(hand, { rotation: () => 360 - Number(hand?.dataset.angle ?? 0), svgOrigin: "120 120", duration: 1.6, ease: "power1.inOut" }, 3.8)
-          .to(picked.map((t) => t.querySelector(".card")), { rotationY: 180, duration: 0.7, stagger: 0.14, ease: "back.out(1.4)" }, 5.1)
-          .to({}, { duration: 0.6 });
+          .to(".beat-2", { autoAlpha: 0, yPercent: -12, duration: 0.45 }, 2.3)
+          .fromTo(".beat-3", { autoAlpha: 0, yPercent: 12 }, { autoAlpha: 1, yPercent: 0, duration: 0.5 }, 2.6)
+          .fromTo(
+            hand,
+            { rotation: 0, svgOrigin: "120 120" },
+            { rotation: () => 360 - Number(hand?.dataset.angle ?? 0), svgOrigin: "120 120", duration: 1.1, ease: "power1.inOut" },
+            2.6,
+          )
+          .addLabel("midnight", 3.5)
+          .to({}, { duration: 1.6 }, 3.7);
+
+        let turned = false;
+        tl.eventCallback("onUpdate", () => {
+          const past = tl.time() >= (tl.labels.midnight ?? Infinity);
+          if (past === turned) return;
+          turned = past;
+          if (past) turnover.play();
+          else turnover.reverse();
+        });
 
         return () => {
           delete el.dataset.motion;
@@ -87,6 +113,7 @@ export function Hero({ wall, lineup }: HeroProps) {
 
   return (
     <section ref={root} className="hero" aria-labelledby="hero-title">
+      <div className="hero-pin">
       <VantaFog />
       <div className="hero-stage">
         <div className="beat beat-1">
@@ -140,6 +167,7 @@ export function Hero({ wall, lineup }: HeroProps) {
           <p>Games reset on their own schedules. One dial keeps track.</p>
           <ResetDial />
         </div>
+      </div>
       </div>
     </section>
   );

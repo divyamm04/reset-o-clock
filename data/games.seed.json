@@ -12,8 +12,8 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
+    "cadence": "daily",
+    "resetType": "user_local_midnight",
     "resetTime": null,
     "resetTimezone": null,
     "access": "unknown",
@@ -23,7 +23,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/nyt-games-reset-time-guide/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "quordle",
@@ -220,10 +222,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "03:00",
+    "resetTimezone": "America/New_York",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -231,7 +233,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/when-does-nyt-spelling-bee-reset/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "letter-boxed",
@@ -246,10 +250,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "03:00",
+    "resetTimezone": "America/New_York",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -257,7 +261,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://beebom.com/puzzle/when-does-nyt-letter-boxed-reset/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "strands",
@@ -272,8 +278,8 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
+    "cadence": "daily",
+    "resetType": "user_local_midnight",
     "resetTime": null,
     "resetTimezone": null,
     "access": "unknown",
@@ -283,7 +289,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/nyt-games-reset-time-guide/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "blossom",
@@ -402,8 +410,8 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
+    "cadence": "daily",
+    "resetType": "user_local_midnight",
     "resetTime": null,
     "resetTimezone": null,
     "access": "unknown",
@@ -413,7 +421,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/when-does-contexto-reset/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "cemantix",
@@ -793,8 +803,8 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
+    "cadence": "daily",
+    "resetType": "user_local_midnight",
     "resetTime": null,
     "resetTimezone": null,
     "access": "unknown",
@@ -804,7 +814,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/nyt-games-reset-time-guide/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "puzzgrid",
@@ -845,10 +857,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "00:00",
+    "resetTimezone": "America/Los_Angeles",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -856,7 +868,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://www.linkedin.com/help/linkedin/answer/a6863543",
+    "resetConfidence": "official"
   },
   {
     "slug": "worldle",
@@ -897,8 +911,8 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
+    "cadence": "daily",
+    "resetType": "user_local_midnight",
     "resetTime": null,
     "resetTimezone": null,
     "access": "unknown",
@@ -908,7 +922,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://beebom.com/puzzle/when-does-globle-reset/",
+    "resetConfidence": "third_party"
   },
   {
     "slug": "globle-capitals",
@@ -1265,8 +1281,8 @@
     "difficulty": "unknown",
     "maxGuesses": 6,
     "cadence": "daily",
-    "resetType": "unknown",
-    "resetTime": null,
+    "resetType": "fixed_utc",
+    "resetTime": "00:00",
     "resetTimezone": null,
     "access": "unknown",
     "loginRequired": "unknown",
@@ -1275,7 +1291,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://faqs.nerdlegame.com/game_categories/daily-math-puzzles.html",
+    "resetConfidence": "official"
   },
   {
     "slug": "mathler",
@@ -1474,10 +1492,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "00:00",
+    "resetTimezone": "America/Los_Angeles",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -1485,7 +1503,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "featured"
+    "tier": "featured",
+    "resetSource": "https://www.linkedin.com/help/linkedin/answer/a6863543",
+    "resetConfidence": "official"
   },
   {
     "slug": "tango",
@@ -1500,10 +1520,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "00:00",
+    "resetTimezone": "America/Los_Angeles",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -1511,7 +1531,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://www.linkedin.com/help/linkedin/answer/a6863543",
+    "resetConfidence": "official"
   },
   {
     "slug": "zip",
@@ -1526,10 +1548,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "00:00",
+    "resetTimezone": "America/Los_Angeles",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -1537,7 +1559,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://www.linkedin.com/help/linkedin/answer/a6863543",
+    "resetConfidence": "official"
   },
   {
     "slug": "crossclimb",
@@ -1552,10 +1576,10 @@
     "avgMinutesSource": "editorial_estimate",
     "difficulty": "unknown",
     "maxGuesses": null,
-    "cadence": "unknown",
-    "resetType": "unknown",
-    "resetTime": null,
-    "resetTimezone": null,
+    "cadence": "daily",
+    "resetType": "fixed_tz",
+    "resetTime": "00:00",
+    "resetTimezone": "America/Los_Angeles",
     "access": "unknown",
     "loginRequired": "unknown",
     "mobileFriendly": "unknown",
@@ -1563,7 +1587,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://www.linkedin.com/help/linkedin/answer/a6863543",
+    "resetConfidence": "official"
   },
   {
     "slug": "clues-by-sam",
@@ -2922,7 +2948,9 @@
     "status": "active",
     "lastStatusCode": 200,
     "lastCheckedAt": "2026-11-25",
-    "tier": "standard"
+    "tier": "standard",
+    "resetSource": "https://poeltl.nbpa.com/",
+    "resetConfidence": "official"
   },
   {
     "slug": "weddle",

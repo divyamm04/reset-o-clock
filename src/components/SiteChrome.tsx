@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LineupNavCount } from "./game/LineupButton";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
@@ -10,6 +11,11 @@ export function SiteHeader() {
       <nav aria-label="Main">
         <Link href="/browse" className="nav-link">
           Browse
+        </Link>
+        <Link href="/lineup" prefetch={false} className="nav-link">
+          <span className="nav-long">My lineup</span>
+          <span className="nav-short">Lineup</span>
+          <LineupNavCount />
         </Link>
         <ThemeToggle />
       </nav>

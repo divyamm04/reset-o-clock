@@ -1,4 +1,5 @@
 import Fuse from "fuse.js";
+import type { ResetRule } from "./puzzleDay";
 
 export interface BrowseGame {
   slug: string;
@@ -8,6 +9,7 @@ export interface BrowseGame {
   categories: string[];
   minutes: number;
   daily: boolean;
+  reset: ResetRule;
   tier: "featured" | "standard" | "archive";
 }
 

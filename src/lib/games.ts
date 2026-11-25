@@ -10,6 +10,12 @@ const gameSchema = z.object({
   categories: z.array(z.string()).min(1),
   avgMinutes: z.number().positive(),
   cadence: z.enum(["daily", "weekly", "unlimited", "irregular", "unknown"]),
+  maxGuesses: z.number().int().positive().nullable(),
+  resetType: z.enum(["fixed_utc", "fixed_tz", "user_local_midnight", "unknown"]),
+  resetTime: z.string().regex(/^\d{2}:\d{2}$/).nullable(),
+  resetTimezone: z.string().nullable(),
+  resetSource: z.url().optional(),
+  daysOfWeek: z.array(z.number().int().min(0).max(6)).optional(),
   status: z.enum(["active", "broken", "dead", "pending_review"]),
   tier: z.enum(["featured", "standard", "archive"]),
 });
@@ -35,6 +41,7 @@ const listed: BrowseGame[] = visibleGames.map((g) => ({
   categories: g.categories,
   minutes: g.avgMinutes,
   daily: g.cadence === "daily",
+  reset: { cadence: g.cadence, type: g.resetType, time: g.resetTime, timezone: g.resetTimezone, daysOfWeek: g.daysOfWeek },
   tier: g.tier,
 }));
 
@@ -53,6 +60,14 @@ function mixCategories(list: BrowseGame[]): BrowseGame[] {
 }
 
 export const browseGames = mixCategories(listed);
+
+export function getBrowseGame(slug: string): BrowseGame {
+  const game = browseGames.find((g) => g.slug === slug);
+  if (!game) throw new Error(`No listed game called "${slug}"`);
+  return game;
+}
+
+export const STARTERS = ["wordle", "globle", "connections", "bandle", "queens", "minute-cryptic"];
 
 /** Categories with at least one listed game, largest first. */
 export const categoryCounts = [...new Set(browseGames.flatMap((g) => g.categories))]

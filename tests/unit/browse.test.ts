@@ -3,7 +3,7 @@ import { applyFilters, createIndex, parseFilters, toQuery, type BrowseGame } fro
 import { games } from "@/lib/games";
 
 const make = (name: string, o: Partial<BrowseGame> = {}): BrowseGame => ({
-  slug: name.toLowerCase(), name, url: "https://example.com", description: "", categories: ["Word"], minutes: 5, daily: true, tier: "standard", ...o,
+  slug: name.toLowerCase(), name, url: "https://example.com", description: "", categories: ["Word"], minutes: 5, daily: true, reset: { cadence: "daily", type: "unknown", time: null, timezone: null }, tier: "standard", ...o,
 });
 const list = [
   make("Zed", { tier: "featured" }),

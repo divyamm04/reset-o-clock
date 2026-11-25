@@ -26,11 +26,10 @@ export function VantaFog() {
     if (!node || reduced || !canRun()) return;
     let effect: VantaEffect | null = null;
     let cancelled = false;
-    let onScreen = true;
 
     const start = async () => {
       const [THREE, { default: FOG }] = await Promise.all([import("three"), import("vanta/dist/vanta.fog.min")]);
-      if (cancelled || effect || !onScreen || document.hidden) return;
+      if (cancelled || effect) return;
       effect = FOG({
         el: node,
         THREE,
@@ -48,30 +47,17 @@ export function VantaFog() {
       effect?.destroy();
       effect = null;
     };
-    const update = () => {
-      if (onScreen && !document.hidden) void start().catch(stop);
-      else stop();
-    };
-
-    const io = new IntersectionObserver(([entry]) => {
-      onScreen = entry?.isIntersecting ?? false;
-      update();
-    });
-    const themeWatch = new MutationObserver(() => {
-      stop();
-      update();
-    });
+    // Vanta skips drawing while off screen, and the browser pauses frames in hidden tabs.
+    // Destroying and rebuilding it here recompiled the shader mid-scroll.
+    const themeWatch = new MutationObserver(() => effect?.setOptions(palettes[theme()]));
     const timer = window.setTimeout(() => {
-      io.observe(node);
+      void start().catch(stop);
       themeWatch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
-      document.addEventListener("visibilitychange", update);
     }, 1800);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", update);
-      io.disconnect();
       themeWatch.disconnect();
       stop();
     };

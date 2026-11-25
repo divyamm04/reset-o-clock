@@ -10,3 +10,16 @@
 | Covers are SVG with CSS animation | Sharp at any size, transform and opacity only, finished pose without JS | Lottie, video |
 
 Licences checked 2026-11-25: Lenis MIT; GSAP standard no-charge licence (per npm); Vanta MIT; React Bits MIT + Commons Clause.
+
+## Phase 1B
+
+| What | Why | Alternatives |
+|---|---|---|
+| CSS sticky hero, GSAP only scrubs | The browser holds the section, so it can't lag a frame | ScrollTrigger `pin` |
+| Card turnover is time-based, triggered by scroll | Scrubbing six flips over 250px left cards half turned | Scrubbed flips |
+| `puzzleDay.ts` on `Intl` only | DST-safe without a date library in the bundle | Luxon, date-fns-tz, Temporal polyfill |
+| Unknown resets fall back to local midnight, labelled "approx." | Never present a guess as fact | Hide the countdown |
+| `localStorage` through one validated store, `useSyncExternalStore` | Works logged out, syncs across tabs, survives corrupt data | Context, Zustand |
+| React `ViewTransition` for card to game page | Native morph, no animation library | Motion `layoutId` |
+| Similar games: category overlap plus log-scaled time | Explainable, good enough until Phase 4 | Full vector model now |
+| Display font self-hosted, Latin only | Google's build added about 100 KB of CSS | `next/font/google` |

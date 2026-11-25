@@ -9,6 +9,8 @@ function subscribe(notify: () => void) {
   return () => mq.removeEventListener("change", notify);
 }
 
+export const prefersReducedMotion = () => window.matchMedia(QUERY).matches;
+
 /** The one motion switch. The server snapshot is `true`, so nothing animates before hydration. */
 export const useReducedMotion = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => true);

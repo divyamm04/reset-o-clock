@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Self-hosted: the Google build adds 130 Japanese @font-face rules (about 100 KB of CSS) that we never use.
@@ -9,6 +10,7 @@ const display = localFont({ src: "../fonts/DelaGothicOne-latin.woff2", weight: "
 const body = Onest({ subsets: ["latin"], variable: "--font-onest" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ResetOClock: every daily puzzle, before it resets",
   description: "Find daily puzzle games, build the lineup you play each day, and see what is left before each one resets.",
 };

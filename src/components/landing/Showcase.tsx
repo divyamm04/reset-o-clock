@@ -1,11 +1,11 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { CoverArt, type CoverGame } from "@/components/covers/CoverArt";
 import GlareHover from "@/components/ui/GlareHover";
 import { categoryLabel } from "@/lib/categories";
 
 export interface ShowcaseGame extends CoverGame {
-  url: string;
   description: string;
   minutes: number;
 }
@@ -25,12 +25,16 @@ export function Showcase({ games }: { games: ShowcaseGame[] }) {
         entries.forEach(({ isIntersecting, target }) => {
           if (!isIntersecting) return;
           io.unobserve(target);
+          target.classList.remove("is-armed");
           target.classList.add("is-playing");
           timers.push(window.setTimeout(() => target.classList.remove("is-playing"), PLAY_MS));
         }),
-      { threshold: 0.45 },
+      { threshold: 0.3 },
     );
-    [...el.children].forEach((card) => io.observe(card));
+    for (const card of el.children) {
+      if (card.getBoundingClientRect().top > window.innerHeight) card.classList.add("is-armed");
+      io.observe(card);
+    }
     return () => {
       io.disconnect();
       timers.forEach(clearTimeout);
@@ -41,16 +45,16 @@ export function Showcase({ games }: { games: ShowcaseGame[] }) {
     <ul ref={root} className="showcase">
       {games.map((game) => (
         <li key={game.slug} className="cover-host">
-          <a href={game.url} target="_blank" rel="noopener noreferrer">
+          <Link href={`/games/${game.slug}`} prefetch={false}>
             <GlareHover className="cover-frame" borderRadius="20px" width="100%" glareOpacity={0.35} rimGlint={false}>
               <CoverArt game={game} scope="show" />
             </GlareHover>
             <span className="cover-name">{game.name}</span>
             <span className="cover-desc">{game.description}</span>
             <span className="cover-meta">
-              {categoryLabel(game.category)}, about {game.minutes} min. Opens the official site.
+              {categoryLabel(game.category)}, about {game.minutes} min
             </span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

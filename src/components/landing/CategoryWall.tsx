@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { CoverArt, type CoverGame } from "@/components/covers/CoverArt";
-import { categoryLabel } from "@/lib/categories";
+import { categoryLabel, categorySlug } from "@/lib/categories";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export interface CategoryTile {
@@ -36,7 +36,7 @@ export function CategoryWall({ tiles }: { tiles: CategoryTile[] }) {
     <ul ref={root} className="cat-wall">
       {tiles.map((t) => (
         <li key={t.name} className="cover-host">
-          <Link prefetch={false} href={`/browse?category=${encodeURIComponent(t.name)}`} className="cat-inner" style={{ background: t.color }}>
+          <Link prefetch={false} href={`/category/${categorySlug(t.name)}`} className="cat-inner" style={{ background: t.color }}>
             <span className="cat-art">
               <CoverArt game={t.sample} scope="cat" />
             </span>

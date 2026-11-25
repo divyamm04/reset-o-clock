@@ -36,3 +36,8 @@ export const categoryLabel = (name: string) => labels[name] ?? name;
 
 export const categoryStyle = (name: string): CategoryStyle =>
   styles[name] ?? { bg: "#cfd8d6", ink: INK };
+
+export const categorySlug = (name: string) =>
+  categoryLabel(name).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export const fromCategorySlug = (slug: string, names: string[]) => names.find((n) => categorySlug(n) === slug);
