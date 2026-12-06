@@ -5,6 +5,7 @@ import { CoverArt } from "@/components/covers/CoverArt";
 import CountUp from "@/components/ui/CountUp";
 import type { BrowseGame } from "@/lib/browse";
 import { eraseAll, useLineup, useNow, userTimezone } from "@/lib/lineup";
+import { useAccount } from "@/lib/sync";
 import { getPuzzleDay } from "@/lib/puzzleDay";
 import { currentStreak, localDay, longestStreak, previousDay, previousPuzzle } from "@/lib/streaks";
 import { Heatmap } from "./Heatmap";
@@ -14,6 +15,7 @@ export function StatsView({ games }: { games: BrowseGame[] }) {
   const now = useNow();
   const dialog = useRef<HTMLDialogElement>(null);
   const [erased, setErased] = useState(false);
+  const synced = useAccount().phase === "signedIn";
   if (!state || !now) return <p className="lineup-loading" role="status">Loading your stats…</p>;
 
   const today = localDay(now);
@@ -110,7 +112,7 @@ export function StatsView({ games }: { games: BrowseGame[] }) {
       )}
       <section aria-labelledby="data-title" className="data-tools">
         <h2 id="data-title">Your data</h2>
-        <p>Everything here is stored in this browser. Clearing your browser data removes it.</p>
+        <p>{synced ? "Everything here is saved in this browser and in your account." : "Everything here is stored in this browser. Clearing your browser data removes it."}</p>
         <div className="game-actions">
           <button type="button" className="btn btn-quiet" onClick={download}>
             Download a copy
@@ -122,7 +124,9 @@ export function StatsView({ games }: { games: BrowseGame[] }) {
       </section>
       <dialog ref={dialog} className="confirm" aria-labelledby="confirm-title" data-lenis-prevent>
         <h2 id="confirm-title">Delete your lineup, streaks and results?</h2>
-        <p>This can&apos;t be undone. Download a copy first if you want to keep it.</p>
+        <p>
+          {synced ? "It is removed from your account on every device too. " : ""}This can&apos;t be undone. Download a copy first if you want to keep it.
+        </p>
         <div className="game-actions">
           <button
             type="button"

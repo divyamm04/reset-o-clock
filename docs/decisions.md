@@ -32,3 +32,21 @@ Licences checked 2026-11-25: Lenis MIT; GSAP standard no-charge licence (per npm
 | Only the parsed score is kept from a pasted result | Minimal data | Store the text |
 | Heatmap: one hue, separate light and dark steps, table view | Readable without colour vision or a mouse | Chart library |
 | Accounts after the first deploy | Google sign-in needs the production URL | Accounts first |
+
+## Phase 2B (accounts and sync)
+
+| What | Why | Alternatives |
+|---|---|---|
+| Better Auth with Google | Stable release, Drizzle adapter built in. The Auth.js version for this Next.js is still beta | Auth.js v5 beta, Clerk (hosted, paid at scale) |
+| Neon Postgres over HTTP with Drizzle | Free tier, no connection pool to manage in serverless functions, typed queries and migration files | Supabase, Prisma |
+| One row per thing (play, like, rating, completed day), each with its own change time | Two devices can be merged item by item; the latest edit wins | One JSON blob per user (a whole-document overwrite loses edits) |
+| Removals stored as rows with done/liked = false | A deletion has to beat an older "done" coming from another device | Hard deletes (the other device would bring it back) |
+| Browser stays the source the UI reads; edits queue and send after 1.2 s | Instant UI, works offline, fewer requests | Server round trip on every tap |
+| First sign-in merges with times set to "very old" | The account's data wins any clash, but nothing on the device is lost; lineups are unioned | Ask the user to choose |
+| Sign-out clears the browser copy | Shared computers | Keep it |
+| No session check unless this browser signed in before | Visitors who never sign in make no extra requests and download no auth code | Check on every page |
+| Google tokens, IP address and user agent not stored | We never call Google APIs; minimal data | Library defaults |
+| Device times capped at server time | A wrong future clock can't win every future clash | Server-only times (would misorder offline edits) |
+| Editable display name, not a unique @username | Nothing on the site is public or social, so no one needs to find a user by handle. A name avoids uniqueness checks, reserved words and impersonation rules. Cleaned (trimmed, control characters dropped, 30 characters max) on both browser and server | Unique usernames (worth it only with public profiles or friends) |
+| Sign-in offered in the hero, no sign-in screen before the site | A screen in front of the landing page makes first-time visitors decide before they have seen anything, hides the content from search engines and slows the first paint. Guests can use everything | Sign-in or guest screen on first visit |
+| Saves automatically; other devices refresh when their tab is focused again | No "Sync now" chore, and no background polling that keeps the database awake. "Try again" appears only when a save fails | Manual sync button, polling every N seconds |

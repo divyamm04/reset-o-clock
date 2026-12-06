@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from "react";
 import type { Result } from "./shareParser";
 import { localDay } from "./streaks";
+import { coalesce, diff, type Change } from "./syncModel";
 
 export interface LineupState {
   lineup: string[];
@@ -75,7 +76,62 @@ function read(): LineupState {
   return cache;
 }
 
+/** Who this browser's data belongs to, and edits not yet sent to the server. */
+export interface SyncMeta {
+  owner: string | null;
+  outbox: Change[];
+  /** This device's data still has to be added to the account (first sign-in here). */
+  importing?: boolean;
+}
+const SYNC_KEY = "resetoclock:sync";
+const MAX_OUTBOX = 5000;
+let outboxListener: (() => void) | null = null;
+
+export function readSyncMeta(): SyncMeta {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(SYNC_KEY) ?? "null");
+    if (typeof raw === "object" && raw !== null && "owner" in raw && "outbox" in raw) {
+      const { owner, outbox, importing } = raw as { owner: unknown; outbox: unknown; importing?: unknown };
+      return { owner: typeof owner === "string" ? owner : null, outbox: Array.isArray(outbox) ? (outbox as Change[]) : [], importing: importing === true };
+    }
+  } catch {
+    // Unreadable: treat as signed out with nothing pending.
+  }
+  return { owner: null, outbox: [] };
+}
+
+export function writeSyncMeta(meta: SyncMeta) {
+  try {
+    localStorage.setItem(SYNC_KEY, JSON.stringify({ owner: meta.owner, outbox: meta.outbox.slice(-MAX_OUTBOX), importing: meta.importing === true }));
+  } catch {
+    // Storage blocked: changes still reach the server while the page is open.
+  }
+}
+
+/** The sync engine registers here to hear about new edits. */
+export const onOutbox = (fn: (() => void) | null) => {
+  outboxListener = fn;
+};
+
 function write(next: LineupState) {
+  const prev = read();
+  const meta = readSyncMeta();
+  if (meta.owner) {
+    const changes = diff(prev, next, Date.now(), localDay(new Date()));
+    if (changes.length > 0) {
+      writeSyncMeta({ ...meta, outbox: coalesce([...meta.outbox, ...changes]) });
+      outboxListener?.();
+    }
+  }
+  store(next);
+}
+
+export const getState = () => read();
+
+/** Replaces what is shown without recording it as an edit, for data that came from the server. */
+export const replaceState = (next: LineupState) => store(next);
+
+function store(next: LineupState) {
   cache = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(next));

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountLink } from "./account/AccountLink";
 import { LineupNavCount } from "./game/LineupButton";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -18,6 +19,7 @@ export function SiteHeader() {
           <LineupNavCount />
         </Link>
         <ThemeToggle />
+        <AccountLink />
       </nav>
     </header>
   );
@@ -30,6 +32,7 @@ export function SiteFooter() {
         <Link href="/browse" prefetch={false}>Browse</Link>
         <Link href="/lineup" prefetch={false}>My lineup</Link>
         <Link href="/stats" prefetch={false}>My stats</Link>
+        <Link href="/account" prefetch={false}>Account</Link>
         <Link href="/privacy" prefetch={false}>Privacy</Link>
       </nav>
       <p>ResetOClock is an independent directory. Every game belongs to its makers, and every link goes to their site.</p>

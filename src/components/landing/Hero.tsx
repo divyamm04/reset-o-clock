@@ -1,6 +1,7 @@
 "use client";
-import Link from "next/link";
 import { useRef } from "react";
+import { Greeting } from "@/components/account/Greeting";
+import { HeroActions } from "@/components/account/HeroActions";
 import { CoverArt, type CoverGame } from "@/components/covers/CoverArt";
 import { VantaFog } from "@/components/motion/VantaFog";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -117,6 +118,7 @@ export function Hero({ wall, lineup }: HeroProps) {
       <VantaFog />
       <div className="hero-stage">
         <div className="beat beat-1">
+          <Greeting />
           <h1 id="hero-title">
             Every daily puzzle. <em>Before it resets.</em>
           </h1>
@@ -124,9 +126,7 @@ export function Hero({ wall, lineup }: HeroProps) {
             Word games, map games, logic grids and more. Build the lineup you play each day and see what is left before
             the clock runs out.
           </p>
-          <Link className="btn" href="/browse">
-            Browse the games
-          </Link>
+          <HeroActions />
         </div>
 
         <div className="hero-region" aria-hidden="true">
