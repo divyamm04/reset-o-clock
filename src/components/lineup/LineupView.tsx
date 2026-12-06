@@ -1,9 +1,12 @@
 "use client";
 import { MotionConfig, Reorder, useDragControls } from "motion/react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CoverArt } from "@/components/covers/CoverArt";
 import { Countdown, DoneButton } from "@/components/game/GameActions";
+import { Shelf } from "@/components/game/Shelf";
+import { recommend } from "@/lib/recommend";
+import { useAccount } from "@/lib/sync";
 import type { BrowseGame } from "@/lib/browse";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { addToLineup, isDone, markLineupComplete, setLineup, toggleInLineup, useLineup, useNow, userTimezone } from "@/lib/lineup";
@@ -37,6 +40,14 @@ export function LineupView({ games, starters }: { games: BrowseGame[]; starters:
       .to(bits, { y: "+=900", rotation: "+=300", opacity: 0, duration: () => gsap.utils.random(1.2, 2), ease: "power1.in" }, 0.6);
     gsap.fromTo(".score-num", { scale: 0.5 }, { scale: 1, duration: 0.9, ease: "elastic.out(1, 0.4)" });
   });
+
+  const account = useAccount();
+  const day = now ? now.toDateString() : "";
+  // Recomputed when the data or the day changes, not on every clock tick.
+  const picks = useMemo(
+    () => (state && day ? recommend(games, state, new Date(day)) : []),
+    [games, state, day],
+  );
 
   const finished =
     state !== null &&
@@ -114,7 +125,7 @@ export function LineupView({ games, starters }: { games: BrowseGame[]; starters:
             <p className="lineup-clear">See you after the reset.</p>
           )}
           <p className="lineup-note">
-            Saved in this browser only.{" "}
+            {account.phase === "signedIn" ? "Saved to your account." : "Saved in this browser only."}{" "}
             <Link href="/stats" className="inline-link">
               See my stats
             </Link>
@@ -143,6 +154,13 @@ export function LineupView({ games, starters }: { games: BrowseGame[]; starters:
           ))}
         </div>
       </div>
+      {picks.length > 0 && (
+        <section className="picks" aria-labelledby="picks-title">
+          <h2 id="picks-title">Picked for you</h2>
+          <p className="picks-sub">From what you like, rate and play. Worked out in your browser.</p>
+          <Shelf games={picks.map((p) => ({ game: p.game, reason: `Because you like ${p.because}` }))} label="Games picked for you, scrolls sideways" />
+        </section>
+      )}
     </MotionConfig>
   );
 }

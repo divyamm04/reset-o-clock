@@ -6,7 +6,7 @@ export interface Similar {
   reason: string;
 }
 
-/** Plain content similarity. Phase 4 replaces this with the weighted vector model. */
+/** Content similarity from 0 to 1: shared categories, same main category, similar length. Also drives recommend.ts. */
 export function similarity(a: BrowseGame, b: BrowseGame): number {
   const shared = a.categories.filter((c) => b.categories.includes(c)).length;
   const union = new Set([...a.categories, ...b.categories]).size;

@@ -50,3 +50,12 @@ Licences checked 2026-11-25: Lenis MIT; GSAP standard no-charge licence (per npm
 | Editable display name, not a unique @username | Nothing on the site is public or social, so no one needs to find a user by handle. A name avoids uniqueness checks, reserved words and impersonation rules. Cleaned (trimmed, control characters dropped, 30 characters max) on both browser and server | Unique usernames (worth it only with public profiles or friends) |
 | Sign-in offered in the hero, no sign-in screen before the site | A screen in front of the landing page makes first-time visitors decide before they have seen anything, hides the content from search engines and slows the first paint. Guests can use everything | Sign-in or guest screen on first visit |
 | Saves automatically; other devices refresh when their tab is focused again | No "Sync now" chore, and no background polling that keeps the database awake. "Try again" appears only when a save fails | Manual sync button, polling every N seconds |
+
+## Phase 4 (recommendations)
+
+| What | Why | Alternatives |
+|---|---|---|
+| Content-based, item-to-item, computed in the browser | Works for guests, sends nothing about taste anywhere, no cold server. Reuses the same similarity as "If you like X" | Collaborative filtering (needs many users first), embeddings or an ML model (overkill for 148 games) |
+| Weights: like +3, rating (r-3)×1.5, lineup +2, recent plays up to +3 | Ratings below 3 push similar games down; old plays fade after 30 days | Equal weights |
+| MMR re-ranking plus at most half the slots per main category | Without it, 40+ word games crowd out everything for a Wordle fan; MMR alone over-corrected | Top-N by score only |
+| Nothing shown without at least one positive signal | No made-up picks or fake popularity | Show "popular" games (we have no real popularity data) |

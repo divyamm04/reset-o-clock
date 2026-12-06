@@ -270,6 +270,10 @@ button.btn { cursor: pointer; }
 .bar span { display: block; height: 100%; background: #2bb698; transform-origin: left; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
 .lineup-score .btn { margin: 0; }
 .lineup-clear { font-weight: 600; }
+.picks { margin: 4rem calc(-1 * var(--gutter)) 0; }
+.picks h2, .picks-sub { padding: 0 var(--gutter); }
+.picks h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); }
+.picks-sub { margin-top: .5rem; color: var(--muted); }
 .lineup-note { margin-top: 1rem; color: var(--muted); font-size: .92rem; }
 .lineup-list { display: grid; gap: .75rem; }
 .row { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .75rem; border-radius: 20px; background: var(--panel); }
