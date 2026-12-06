@@ -29,7 +29,14 @@ h1, h2, .wordmark, .cover-name { font-family: var(--font-dela), system-ui, sans-
 .tabular { font-variant-numeric: tabular-nums; }
 
 .site-header { position: absolute; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--gutter); }
-.wordmark { font-size: 1.15rem; min-height: 44px; display: inline-flex; align-items: center; }
+.wordmark { font-size: 1.15rem; min-height: 44px; display: inline-flex; align-items: center; gap: .45em; }
+.wordmark-mark { width: 1.6em; height: 1.6em; flex: none; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.wordmark:hover .wordmark-mark { transform: rotate(-30deg); }
+@media (prefers-reduced-motion: reduce) { .wordmark:hover .wordmark-mark { transform: none; } }
+/* Narrow phones: the nav needs the room, the name stays. */
+@media (max-width: 400px) { .wordmark-mark { display: none; } }
+.site-header:has(+ main > .cat-banner) .wordmark-mark path:not(:last-child) { stroke: #0c1a1d; fill: none; }
+.site-header:has(+ main > .cat-banner) .wordmark-mark path:nth-child(2) { fill: #0c1a1d; }
 .theme-toggle { width: 44px; height: 44px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; }
 .theme-toggle svg { width: 22px; }
 .theme-toggle:hover { border-color: var(--fg); }

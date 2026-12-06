@@ -37,7 +37,6 @@ export function DoneButton({ slug, name, rule, onDone }: { slug: string; name: s
       type="button"
       className="done-btn"
       aria-pressed={done}
-      aria-label={done ? `${name} is done. Undo` : `Mark ${name} done`}
       disabled={!date}
       onClick={(e) => {
         if (!date) return;
@@ -54,6 +53,8 @@ export function DoneButton({ slug, name, rule, onDone }: { slug: string; name: s
         </svg>
       </span>
       <span className="done-label">{done ? "Done" : "Mark done"}</span>
+      {/* aria-pressed already says whether it's done; the name tells rows in the lineup apart. */}
+      <span className="sr-only">: {name}</span>
     </button>
   );
 }

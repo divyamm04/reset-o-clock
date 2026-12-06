@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { AccountLink } from "./account/AccountLink";
 import { LineupNavCount } from "./game/LineupButton";
+import { LogoMark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" prefetch={false} className="wordmark">
+        <LogoMark className="wordmark-mark" />
         ResetOClock
       </Link>
       <nav aria-label="Main">

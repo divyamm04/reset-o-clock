@@ -59,3 +59,13 @@ Licences checked 2026-11-25: Lenis MIT; GSAP standard no-charge licence (per npm
 | Weights: like +3, rating (r-3)×1.5, lineup +2, recent plays up to +3 | Ratings below 3 push similar games down; old plays fade after 30 days | Equal weights |
 | MMR re-ranking plus at most half the slots per main category | Without it, 40+ word games crowd out everything for a Wordle fan; MMR alone over-corrected | Top-N by score only |
 | Nothing shown without at least one positive signal | No made-up picks or fake popularity | Show "popular" games (we have no real popularity data) |
+
+## Phase 6 (polish)
+
+| What | Why | Alternatives |
+|---|---|---|
+| One mark (clock with a reset arrow), geometry shared by header, favicon, app icons and link preview | One source, so every size matches; icons are generated from it | Separate hand-drawn icon files |
+| Installable with a web manifest only, no service worker | Chrome, Edge and iOS install without one; a caching worker risks serving stale game data and adds bugs for little gain | Offline-first service worker |
+| Install opens on /lineup | That is what someone opening the app each day wants | Open on the home page |
+| Toggle buttons keep visible text and add the game name as hidden text | Their accessible name now starts with what is on screen, so voice control can match it (Lighthouse label-content-name-mismatch) | aria-label replacing the text |
+| No custom domain, no new covers | ₹0 budget; covers for 140 games are a large art job | Paid domain, commissioned art |

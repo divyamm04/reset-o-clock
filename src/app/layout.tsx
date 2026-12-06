@@ -14,9 +14,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "ResetOClock: every daily puzzle, before it resets",
   description: "Find daily puzzle games, build the lineup you play each day, and see what is left before each one resets.",
+  applicationName: "ResetOClock",
+  appleWebApp: { capable: true, title: "ResetOClock", statusBarStyle: "black" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0c1a1d" },
+    { media: "(prefers-color-scheme: light)", color: "#f6efdd" },
+  ],
+};
 
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
